@@ -2,15 +2,63 @@
 
 [简体中文](README.md)　|　**English**
 
-A self-hosted family agent. Start a request on your phone, then open the dashboard on your computer to see what the agent checked, which steps ran, and which decisions still need you.
+Vesta is a self-hosted family agent. Give it a task from your phone, let its team work on it, then tell it what you want done differently next time.
 
-> **Try a task like this**
+[Quick start](#start) · [Models](#models) · [Failover](#routing) · [Commands](#commands) · [Deployment](deploy/README.en.md) · [Vesta Daily comic](#daily)
+
+## One night, we asked Vesta to draw itself
+
+> Vesta, I want to see who's busy at a glance.
 >
-> Compare two options for storing our family photos. Ask me for the missing details first. Estimate three years of costs for each option, keep the calculations in the task history, and tell me when each option makes sense.
+> Give each agent a star. When someone starts thinking, let their star breathe. The harder they think, the faster it should pulse.
+>
+> Oh, and could I tap a star to see what they're working on?
 
-The dialogue agent can ask how many drives you need and how long they will run each day. The supervisor can assign public research and calculations to different agents, then request a review if needed. You can keep chatting or come back later to inspect the results.
+![Vesta's Orbit dashboard with the supervisor at the center and four orbiting agents for dialogue, execution, research and review.](docs/images/orbit.png)
 
-[Quick start](#start) · [Models](#models) · [Failover](#routing) · [Commands](#commands) · [Deployment](deploy/README.en.md) · [Security](#privacy)
+**Vesta generated this entire web dashboard.** Over a few rounds of feedback, it replaced a cursor-following animation with a breathing rhythm and drew a different celestial body for each team member. Once signed in, tap a member to open its work history.
+
+Tomorrow you might decide you prefer a fridge door covered in family notes. Tell Vesta. With permission to write to the web directory, it can maintain, upgrade or completely redesign [the dashboard](web/).
+
+<details>
+<summary>See the project panel tracking improvements to the dashboard itself</summary>
+
+![Example project panel with the orbit drawing complete and work on tappable stars in progress.](docs/images/projects.png)
+
+</details>
+
+*Both screenshots show the actual web interface rendered locally with fictional tasks, status and timestamps for privacy.*
+
+### How does Vesta learn from feedback?
+
+Suppose you say, “When you hand off a task, include why we made the decision.” Vesta can remember the preference. Its supervisor can also rewrite the dialogue agent's handoff instructions and check the next handoff to see whether the reasoning came through.
+
+This is how **self-directed learning and improvement** work in Vesta. It can retain experience, revise how its team works and, with permission, ship changes to its interface and parts of its backend. The foundation model weights stay unchanged. Review the [security notes](#privacy) before enabling code changes.
+
+<a id="daily"></a>
+## Vesta Daily 01 · Can the boss make her entrance again?
+
+We spent forty minutes with the dialogue agent picking a name for the supervisor. At one point, we were trying out “Thunder, take over!”
+
+We settled on Lilith. Lily for short. Just one easy job left.
+
+Tell her the good news.
+
+![A six-panel comic. Lilith gets her new name but none of the backstory. After reading the transcript she tries a more dignified entrance, but her tail is still wagging.](docs/images/vesta-daily-01.png)
+
+<details>
+<summary>Read the comic in English</summary>
+
+1. **Human** “Our supervisor needs a name. Something divine, but motherly.” **Eve** “Lilith? Lily for short!”
+2. **The entire handoff** “Your name is Lilith. Lily for short.”
+3. **Lilith** “I HAVE A NAME!! Sweet dreams! Love, your Lily ♡”
+4. **Human** “Did you tell her why we picked it?” **Eve** “...I sent the name.”
+5. **Lilith, after reading the conversation** “Ahem. Allow me to try that again.”
+6. **Lilith** “I accept the name. When it's just us, you may call me Lily.” **Eve, watching the tail wag** “Did her tail read the transcript too?”
+
+</details>
+
+*Adapted from a real late-night conversation. The tiny note and the wagging tail are artistic license. The messenger later chose her own name, Eve.*
 
 ## What works today
 
