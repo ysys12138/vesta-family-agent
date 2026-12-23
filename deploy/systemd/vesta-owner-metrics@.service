@@ -1,0 +1,21 @@
+[Unit]
+Description=Vesta metrics request
+[Service]
+Type=oneshot
+User=vesta-observe
+SupplementaryGroups=systemd-journal
+ExecStart=/usr/bin/python3 -ISB /usr/local/lib/vesta-owner-metrics.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+UMask=0077
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+TimeoutStartSec=12s
+MemoryMax=80M
+TasksMax=8

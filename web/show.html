@@ -1,0 +1,193 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090f16"><meta name="referrer" content="no-referrer"><title>VESTA / 云端观测终端</title><link rel="stylesheet" href="/vesta/live.css"><style>*{box-sizing:border-box}body{margin:0;background:#090f16;color:#c8d6df;font:14px/1.55 'SFMono-Regular',Consolas,'Liberation Mono','PingFang SC','Microsoft YaHei',monospace;color-scheme:dark}#vesta{--green:#69e6bd;--muted:#8295a8;--line:#293a49;--amber:#e8ba76;--panel:#0d151f;max-width:1800px;margin:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 clamp(16px,3vw,52px)}button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #395061;background:#111e2a;padding:7px 14px;white-space:nowrap;border-radius:2px}button:hover{background:#1b3040;border-color:var(--green)}:focus-visible{outline:2px solid var(--green);outline-offset:3px}h2,p,pre{margin:0}h2{font-size:14px}small,em,.identity-note span,.clock span,.rail>span,.workspace-label>span,.readonly{font-size:11px;font-weight:400;letter-spacing:1px;color:var(--muted);font-style:normal}.mast,.identity,.controls,.rail,.cluster,.signals,.signals>div,.metrics>div,.workspace-label,.titlebar,.search,.command,.hints{display:flex;align-items:center}.mast{justify-content:space-between;padding:20px 0;gap:18px}.identity{gap:24px}.wordmark{font:clamp(7px,.68vw,10px)/1.04 monospace;color:var(--green);white-space:pre}.identity-note{border-left:1px solid var(--line);padding-left:20px;display:grid;gap:3px}.identity-note b{letter-spacing:4px}.controls{gap:10px}.clock{margin-right:12px;text-align:right}.clock span{display:block}.clock time{font-size:13px;font-variant-numeric:tabular-nums}#auth,#run{background:var(--green);border-color:var(--green);color:#09251f;font-weight:bold}#auth:hover,#run:hover{background:#9cf8d9}main{flex:1;min-height:0;display:flex;flex-direction:column}.telemetry,.window{border:1px solid var(--line);background:var(--panel)}.rail{gap:12px;padding:8px 15px;background:#101c28;border-bottom:1px solid var(--line)}.rail strong{font-size:13px}.rail i{display:inline-block;width:6px;height:6px;background:var(--green);margin-right:5px}.rail em{margin-left:auto;color:var(--green)}.instruments{display:grid;grid-template-columns:1fr 1fr 1.35fr;padding:17px 0}.cluster{padding:0 18px;gap:18px}.cluster+.cluster{border-left:1px solid var(--line)}.cluster h2{white-space:nowrap}.cluster small{display:block;font-size:10px}.signals{flex:1;justify-content:space-around;gap:12px}.signals>div{flex-direction:column;align-items:flex-start;font-size:13px;gap:3px}.signals span{color:var(--muted);font-size:12px;white-space:nowrap}.signals span:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:6px;vertical-align:2px}.signals [data-state=online]{color:var(--green)}.signals [data-state=busy]{color:var(--amber)}.signals [data-state=offline]{color:#fa8387}.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:9px 0}.metrics>div{justify-content:space-between;padding:0 20px;color:var(--muted);font-size:13px}.metrics>div+div{border-left:1px solid var(--line)}.metrics b{font-size:19px;color:#d9e6ef}#running{color:var(--green)}#waiting{color:var(--amber)}.workspace-label{gap:12px;padding:17px 0 10px}.workspace-label>div{height:1px;background:var(--line);flex:1}.workspace-label em{color:var(--amber)}.windows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-height:0;flex:1}.window{display:flex;flex-direction:column;min-height:0;overflow:hidden}.window:focus-within{border-color:var(--green)}.titlebar{gap:10px;background:#111e2b;border-bottom:1px solid var(--line);padding:10px 13px}.titlebar>span{font-size:12px;color:var(--green)}.titlebar b{margin-left:auto;color:#647c90}.gate{margin:auto;padding:22px 12%;text-align:center;max-width:390px}.lockmark{font:17px/.85 monospace;color:#7893a7;margin-bottom:18px}.gate strong{font-size:14px;letter-spacing:1px}.gate p{font-size:13px;color:var(--muted);margin:10px 0 18px;line-height:1.85}.gate code{color:#8cb9c6;font-size:12px}.search{margin:0 12px;border-bottom:1px dashed var(--line);gap:9px;color:var(--muted)}input{background:transparent;border:0;min-width:0;flex:1;padding:10px 0;outline:none!important}input::placeholder{color:#70869a}.search:focus-within{border-color:var(--green)}.stream{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;scrollbar-color:#344b5e transparent;scrollbar-width:thin;padding:0 14px;overflow-wrap:anywhere}.stream>*{padding:13px 0;border-bottom:1px solid var(--line)}#vesta:not([data-session=authenticated]) .open-only,#vesta:not([data-session=authenticated]) .stream,[data-session=authenticated] .locked-only{display:none}.console{padding:14px 0 16px;background:#090f16}.command{gap:14px;border:1px solid #41665f;background:#0d1b20;padding:5px 6px 5px 14px}.command:focus-within{border-color:var(--green)}.command label{color:var(--green)}.command label span{color:var(--muted)}.command label strong{margin-left:10px}.command input{padding:6px 0;caret-color:var(--green)}#run{padding:5px 16px}#feedback{font-size:12px;color:#a3b7c9;margin:7px 0;max-height:5em;overflow:auto;white-space:pre-wrap}.hints{gap:18px;flex-wrap:wrap;color:#7791a6;font-size:12px}.hints code{font:inherit}.hints code:before{content:'/';color:#40586c;margin-right:3px}@media(max-width:1050px){.identity-note{display:none}.cluster{display:block;padding:0 14px}.cluster small{display:inline;margin-left:5px}.signals{justify-content:space-between;margin-top:8px}.gate{padding:16px 8%}.titlebar small{font-size:10px}.hints{gap:10px}}@media(max-width:760px),(max-height:680px){#vesta{height:auto;min-height:100dvh}.windows{flex:auto}.window{height:380px}.console{position:sticky;bottom:0;z-index:3;border-top:1px solid var(--line)}}@media(max-width:760px){#vesta{padding:0 12px}.mast{display:block;padding:16px 0 12px}.identity{justify-content:center}.wordmark{font-size:clamp(7px,2vw,9px)}.controls{margin-top:16px;gap:8px}.clock{text-align:left;margin-right:auto}.clock span{display:inline;margin-right:6px;letter-spacing:0}.clock time{font-size:12px}button{font-size:13px;padding:6px 11px}.instruments{display:block;padding:0 12px}.cluster{display:flex;padding:10px 0;gap:10px}.cluster+.cluster{border-left:0;border-top:1px dashed var(--line)}.cluster h2{font-size:13px;width:46px}.cluster small{display:block;margin:0;font-size:9px}.signals{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.signals>div{font-size:12px;gap:0}.signals span{font-size:11px}.metrics>div{flex-direction:column;padding:0;font-size:11px}.metrics b{font-size:17px}.workspace-label{gap:8px}.workspace-label>span{display:none}.windows{grid-template-columns:1fr;gap:10px}.window{height:55dvh;min-height:280px}#vesta:not([data-session=authenticated]) .window{height:auto;min-height:0}.gate{display:grid;grid-template-columns:30px 1fr;gap:4px 10px;text-align:left;padding:15px;max-width:none;margin:0}.lockmark{grid-row:1/4;align-self:center;margin:0;font-size:14px}.gate p{margin:0;line-height:1.6;font-size:12px}.gate strong{font-size:13px}.console{margin:12px -12px 0;padding:9px 12px max(8px,env(safe-area-inset-bottom))}.command{gap:8px;padding-left:9px}.command label{font-size:12px}.command label strong{margin-left:4px}.command input,.search input{font-size:16px}.command input::placeholder{font-size:12px}.readonly{display:none}#run{padding:6px 9px}#feedback{font-size:11px;margin:6px 0}.hints{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;scrollbar-width:none;font-size:11px}.rail{padding:8px 10px}.rail>span{font-size:10px}}body{--green:#69e6bd;--muted:#94aabc;--line:#293a49;--amber:#e8ba76;background:radial-gradient(ellipse at 6% 0, #10212855, transparent 42%),#090f16}
+#vesta{--muted:#94aabc;max-width:1620px}button,input,code,pre{font-family:inherit}
+.wordmark,.lockmark{font-family:Consolas,"Liberation Mono",monospace}.wordmark{text-shadow:0 0 18px #69e6bd26}
+.window{background:linear-gradient(170deg,#101c28,#0b131c 80%)}.titlebar{background:#132230}
+.window:focus-within .titlebar{background:#152d32}
+#vesta[data-session=authenticated] .workspace-label em{color:var(--green)}
+.console{background:#090f16}.rail i{box-shadow:0 0 12px #69e6bd80}
+.record{font-size:13px}.record summary{list-style:none;cursor:pointer;display:block}.record summary::-webkit-details-marker{display:none}
+.record .head{display:flex;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+.record .head b{color:#e0edf4;font-size:14px;line-height:1.6}
+.record .head b:before{content:'▸ ';color:var(--muted)}
+.record[open] .head b:before{content:'▾ ';color:var(--green)}.record summary:hover .head b{color:var(--green)}
+.record .badge{color:var(--green);font-size:12px;white-space:nowrap}.record.caution .badge{color:var(--amber)}
+.preview,.latest{color:#99b0c6;font-size:12px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.latest{margin-top:4px;color:#b6c8d5;line-height:1.6}
+.detail p{white-space:pre-wrap;color:#c8d6df;line-height:1.8}.detail section{border-left:1px solid #375161;margin-top:12px;padding-left:10px}.detail small{display:block;color:#7bd2bf;margin-bottom:4px;font-size:11.5px;letter-spacing:0}
+.detail section+section small{color:#d1bb92}
+.empty,.nomatch{color:var(--muted)}.record[open] .latest{display:none}
+#history summary .preview{color:#c2d3e3;font-size:13px}
+#history .detail section:first-child small{color:var(--amber)}#history .detail section+section small{color:var(--green)}
+.shortcut{border:0;background:none;font-size:12px;color:#93aabe;padding:1px 0;white-space:nowrap}.shortcut:hover{color:var(--green);background:none}
+.hints .shortcut:before{content:'/';color:#50697e;margin-right:3px}
+.gate .shortcut{border:1px solid #324958;padding:3px 10px;color:#96c7ce;background:#0b141c}.gate .shortcut:hover{border-color:var(--green);color:var(--green)}
+.gate{padding:16px 10%;text-align:left;margin:auto}.lockmark{font-weight:bold;letter-spacing:1px;line-height:.95;color:#84b5ba}
+.gate strong{font-size:15px;color:#d2e1e9}
+#signal.disconnected{color:#ff9c8a}.gate p{margin-bottom:16px}
+#fold{display:none}
+dialog{width:min(420px,90vw);background:#0e1823;border:1px solid #395565;color:#c8d6df;padding:26px;box-shadow:0 24px 70px #000a}
+dialog::backdrop{background:#030a10cf;backdrop-filter:blur(4px)}
+dialog small{color:var(--green)}dialog h2{font-size:22px;margin:5px 0 10px}dialog p{font-size:14px;line-height:1.8;color:#abc1d2}
+dialog label{display:block;margin-top:18px;font-size:13px}
+dialog input{border:1px solid #476573;background:#07111a;width:100%;margin-top:5px;padding:8px 14px;letter-spacing:.4em;font-size:19px}
+dialog input:focus{border-color:var(--green)}#loginHint{color:#ffb690;min-height:28px;font-size:13px}
+dialog form>div{display:flex;justify-content:flex-end;gap:10px}#enter{background:var(--green);color:#09251f}
+.footnote{font-size:12px;color:#93aabe;margin-top:17px}
+@media(min-width:761px) and (max-height:795px){.mast{padding:12px 0}.instruments{padding:10px 0}.metric{padding:6px 0}.workspace-label{padding:10px 0 7px}.console{padding:10px 0}.gate{padding:9px 8%}.gate p{margin:5px 0 9px}.lockmark{margin-bottom:10px}}
+@media(max-width:760px){.gate{padding:16px;margin:0;max-width:none}.gate p{margin:0 0 6px}.gate .shortcut{justify-self:start}.wordmark{font-size:clamp(8px,2.5vw,10px)}.rail>span{display:none}#fold{display:inline;padding:3px 7px;font-size:11px}.rail{gap:6px}.rail em{letter-spacing:0;font-size:10px}.telemetry:not(.expanded) .instruments{display:none}.hints .shortcut{padding:3px 0}.window{scroll-margin-block:10px 138px}.console{box-shadow:0 -8px 18px #090f16b3}.command input{width:20px}#feedback{max-height:3em}.command label{white-space:nowrap}.detail section{padding-left:8px}#vesta[data-session=authenticated] .window{height:60dvh;min-height:290px}}
+@media(max-width:370px){.clock span{display:none}.command label{font-size:10px}.command input::placeholder{font-size:11px}.command{gap:5px}.controls{gap:5px}.rail strong{font-size:12px}.rail em{font-size:9px}.gate{padding:12px 8px}}
+
+.detail strong{color:#daeee7}.record[open] .preview{display:block}.record[open] .head b{color:#98e8d0}
+#history .record[open] .preview{display:none}
+@media(max-width:760px){.stream{overscroll-behavior:auto}.gate{grid-template-columns:40px 1fr}.lockmark{font-size:13px}.window{scroll-margin-bottom:154px}.gate p{overflow-wrap:anywhere}}
+@media(min-width:761px) and (max-height:750px){.window .gate{padding:6px 8%}.hints{gap:10px}.gate .lockmark{font-size:15px}}
+
+[hidden]{display:none!important}
+#dialog #pin{letter-spacing:.05em;font-size:16px;line-height:1.6}
+#dialog .remember{display:flex;gap:9px;align-items:center;margin:14px 0 3px;cursor:pointer}
+#remember{appearance:auto;flex:none;width:16px;height:16px;margin:0;accent-color:var(--green)}
+#openChat,#send{color:var(--green);border-color:#397868;background:#0c2926}
+#openChat:hover,#send:hover{background:#184037}
+#chatDialog{padding:0;width:min(750px,94vw);height:min(740px,88dvh);max-width:none;max-height:96dvh;overflow:hidden}
+#chatDialog[open]{display:flex;flex-direction:column}
+.chatBar,.chatOptions,.compose{display:flex;align-items:center;gap:12px}
+.chatBar{justify-content:space-between;padding:16px 22px;border-bottom:1px solid #2b4354}
+.chatBar h2{font-size:18px;margin:2px 0 0}
+#messages{padding:20px 22px;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#344b5e transparent}
+#messages .chatLine+ .chatLine{margin-top:19px}
+#messages .chatLine>small{font-size:12px;display:block;margin-bottom:7px;letter-spacing:.04em}
+#messages .chatLine p{font-size:15px;line-height:1.75;color:#e0edf4;white-space:pre-wrap;overflow-wrap:anywhere}
+#messages .mine{background:#132934;border:1px solid #1e3b48;padding:10px 15px;margin-left:auto;max-width:90%;width:fit-content;border-radius:6px 6px 0 6px}
+#messages .mine small{color:var(--amber)}
+#messages .note p{color:var(--muted)}
+#messages .chatError p{color:#ffb690}
+#chatForm{padding:14px 20px 17px;border-top:1px solid #2b4354;background:#101f2c}
+#chatForm>p{margin-top:9px;font-size:12px;line-height:1.6;color:#94aabc}
+.chatOptions{justify-content:flex-start;margin-bottom:10px;font-size:13px}
+.chatOptions label{margin:0;color:var(--muted)}
+.chatOptions select{font:inherit;background:#0a151f;color:#d3e1ea;border:1px solid #335267;padding:5px;max-width:55%}
+#chatStatus{margin-left:auto;color:var(--green);font-size:12px;text-align:right}
+.compose{align-items:stretch}
+#message{resize:none;min-width:0;flex:1;padding:11px 13px;font:15px/1.5 "Microsoft YaHei",sans-serif;background:#08141c;color:#deebf2;border:1px solid #3c5869;border-radius:3px}
+#message:focus{outline:0;border-color:var(--green)}
+#send{font-weight:600;min-width:82px}
+button:disabled{cursor:wait;opacity:.58}
+#vesta[data-admin="yes"] #mode{color:var(--green)}
+#vesta[data-admin="yes"] .command{border-color:#448576}
+@media(max-width:760px){
+ #vesta[data-admin="yes"] .clock span{display:none}
+ #vesta[data-admin="yes"] .controls{gap:6px}
+ #vesta[data-admin="yes"] .controls button{padding:6px 9px}
+ #chatDialog{width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0}
+ .chatBar{padding:12px 16px}.chatBar h2{font-size:16px}
+ #messages{padding:16px}#message{font-size:16px}
+ #chatForm{padding:10px 12px max(12px,env(safe-area-inset-bottom))}
+ .chatOptions,.compose{gap:8px}#send{min-width:63px;padding:6px}
+ #chatForm>p{font-size:11px}
+}
+@media(max-width:359px){#vesta[data-admin="yes"] .controls button{padding:5px 6px}#chatStatus{font-size:10px}}
+
+
+.window,.telemetry,.command,button,dialog{border-radius:9px}.telemetry{overflow:hidden}.record{font-size:14px}.detail p{line-height:1.85}.record[open]{background:#122330;margin:0 -10px;padding:14px 10px}.titlebar{padding:12px 15px}.workspace-label{flex-wrap:wrap}.views{display:flex;gap:4px}.views button{padding:4px 10px;font-size:13px;color:#acc1d2;background:transparent;border-color:transparent}.views button[aria-pressed=true]{color:#79edc7;background:#14332f;border-color:#32655b}#vesta[data-session=authenticated] .windows.single{grid-template-columns:1fr}#vesta[data-session=authenticated] .single .window:not(.chosen){display:none}.single .stream>*{max-width:920px;margin-inline:auto}.single .detail p{font-size:16px}.single .search{padding:4px 8px}@media(max-width:760px){.views{width:100%;order:5}.views button{flex:1;padding:8px 2px}.workspace-label{padding-top:10px}#vesta[data-session=authenticated] .single .window{height:65dvh}.controls{flex-wrap:wrap}.hints{display:none}.titlebar{padding:9px 12px}}@media(min-width:761px) and (max-width:1060px){.titlebar small{display:none}.workspace-label>span{display:none}}
+body{--tone:181;background:radial-gradient(ellipse at 78% 0,#17143366,transparent 55%),#050812;font-family:system-ui,'PingFang SC',sans-serif;color:#e5f1ff}#vesta{--green:hsl(var(--tone) 95% 78%);--line:#a5c9ff24;height:auto;min-height:100dvh;max-width:1500px;padding:0 clamp(12px,4vw,64px)}button,#auth,#openChat,#run{border-radius:40px}button{background:#98bfff0b;border-color:#a3cbff30}.mast{padding:18px 0}.wordmark{font:600 21px system-ui;letter-spacing:3px;color:white}.identity-note b{font-weight:500}.cosmos{position:relative;height:clamp(405px,60dvh,720px);overflow:hidden;background:radial-gradient(ellipse closest-side at 50% 46%,hsl(var(--tone) 90% 48% / .13),transparent 99%);isolation:isolate}.cosmos canvas{position:absolute;inset:0;width:100%;height:100%}.orbits{position:absolute;left:50%;top:46%;z-index:1}.sat{position:absolute;display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;padding:7px 13px;background:#090f21ed;border:1px solid hsl(var(--sat) 80% 76% / .33);border-radius:30px;color:#e6f2ff;max-width:132px;overflow:hidden}.sat:before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,hsl(var(--sat) 95% 60%) 55%,#161335);box-shadow:0 0 13px hsl(var(--sat) 100% 67%)}.sat:hover{z-index:3;border-color:white}.caption{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}.caption strong{font-size:18px;letter-spacing:3px;font-weight:500}.caption small{display:block;color:var(--green);letter-spacing:3px;margin-top:4px}.cosmos>button{position:absolute;right:0;bottom:4%;font-size:11px;color:#adc2da}.telemetry,.rail,.metrics,.metrics>div+div,.window,.titlebar,.cluster+.cluster{background:none;border:none}.telemetry{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 28px;margin:8px auto 22px}.rail,.metrics,.metrics>div,.instruments,.cluster,.signals{display:flex;align-items:center;gap:10px;padding:0}.rail strong,.rail>span,.cluster h2,.titlebar,.workspace-label>strong,.workspace-label>span,.workspace-label>div,.hints{display:none}.rail em{letter-spacing:0}#fold{display:block;font-size:12px;padding:5px 12px}.telemetry:not(.expanded) .instruments{display:none}.instruments{order:3;flex-basis:100%;justify-content:center;margin-top:12px;gap:18px;flex-wrap:wrap}.signals{margin:0;flex-wrap:wrap;justify-content:center}.signals>div,.metrics>div{flex-direction:row;gap:6px;width:auto;font-size:12px}.metrics{gap:18px}.metrics b{font-size:15px}.workspace-label,.windows,.console{width:min(100%,960px);margin-inline:auto}.workspace-label{justify-content:space-between;padding:0 0 10px}.views button{padding:8px 18px}.views button[aria-pressed=true]{background:#92baff18;color:var(--green);border-color:#a2caff38}.windows{display:block;flex:none}.window{border-radius:0}#vesta[data-session=authenticated] .single .window{height:auto;min-height:0}.stream{flex:auto;max-height:62dvh;padding:0 6px}.single .stream>.record{margin:10px auto;background:linear-gradient(120deg,#101b2e,#0d1221);border:0;border-radius:20px;padding:18px 22px}.record .head b{font-size:15px}.record .preview,.record .latest{font-size:14px;line-height:1.7}.search{border-bottom:1px solid var(--line)}#vesta[data-session=locked] .windows{display:none}#vesta[data-session=locked] .workspace-label{justify-content:center}.workspace-label em{color:#99abc6}.console{position:static;background:none;box-shadow:none;order:1;padding:12px 0;border:0}.command{border-radius:30px;padding:7px 8px 7px 18px;background:#0c1525;border-color:#90b8f040}.command label{font-family:monospace}#feedback{text-align:center;color:#8b9cb8}.mini{width:50px;height:50px}.chatBar>div{flex:1}dialog{border-radius:22px;background:#0a1120}#chatDialog{border-color:hsl(var(--tone) 80% 75% / .35)}#chatDialog .chatBar small{color:hsl(var(--tone) 95% 78%)}#vesta main{display:contents}.mast{order:-3}.cosmos{order:-2}.telemetry{order:-1}.workspace-label{order:2}.windows{order:3;margin-bottom:32px}#vesta[data-session=locked] .workspace-label{display:none}@media(max-width:760px){.mast{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0 4px}.wordmark{font-size:16px;letter-spacing:1px}.controls{margin:0;gap:5px}.clock{display:none}.cosmos{height:clamp(370px,53dvh,520px)}.cosmos>button{top:8px;bottom:auto;padding:4px 9px}.sat{font-size:12px;padding:6px 8px;max-width:86px;gap:5px}.caption strong{font-size:16px}.metrics{order:-1;flex-basis:100%;justify-content:center;gap:14px}.telemetry{margin:6px auto;gap:9px}.views{order:0}.workspace-label{margin-top:12px;justify-content:center}.workspace-label em{font-size:10px}.command label{display:none}.console{margin:0 auto}.single .stream>.record{padding:14px}.instruments{gap:9px}.chatBar{gap:6px}.mini{width:38px;height:38px}#chatDialog{border-radius:0}}@media(max-width:380px){.metrics{gap:8px}.metrics>div{font-size:11px}.wordmark{font-size:13px}.controls button{font-size:12px;padding:5px 7px}}
+</style></head><body><div id="vesta" data-session="locked">
+  <header class="mast">
+    <div class="identity">
+      <pre class="wordmark" aria-label="VESTA">██╗  ██╗███████╗███████╗████████╗ █████╗
+██║  ██║██╔════╝██╔════╝╚══██╔══╝██╔══██╗
+██║  ██║█████╗  ███████╗   ██║   ███████║
+╚██╗██╔╝██╔══╝  ╚════██║   ██║   ██╔══██║
+ ╚███╔╝ ███████╗███████║   ██║   ██║  ██║
+  ╚══╝  ╚══════╝╚══════╝   ╚═╝   ╚═╝  ╚═╝</pre>
+      <div class="identity-note"><b>云端主控</b><span>VESTA / OBSERVATORY</span></div>
+    </div>
+    <div class="controls">
+      <div class="clock"><span>最近同步</span><time id="stamp">--:--:--</time></div>
+      <button id="openChat" type="button" hidden>对话 <span aria-hidden="true">↗</span></button>
+      <button id="refresh" type="button" title="刷新状态">↻ 刷新</button>
+      <button id="auth" type="button">登录 <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="telemetry" aria-label="公开运行状态">
+      <div class="rail"><strong><i></i> 运行观测</strong><span>TELEMETRY</span><em id="signal">PUBLIC / 只读 · 10s</em><button id="fold" aria-expanded="false" aria-controls="instruments">节点详情 ＋</button></div>
+      <div class="instruments" id="instruments">
+        <div class="cluster"><h2>系统 <small>SYS</small></h2><div class="signals">
+          <div>Mind <span id="mind" data-state="unknown">未知</span></div>
+          <div>Cloud <span id="cloud" data-state="unknown">未知</span></div>
+        </div></div>
+        <div class="cluster"><h2>节点 <small>NODE</small></h2><div class="signals">
+          <div>PC <span id="pc" data-state="unknown">未知</span></div>
+          <div>Docker <span id="docker" data-state="unknown">未知</span></div>
+        </div></div>
+        <div class="cluster"><h2>模型 <small>MODEL</small></h2><div class="signals">
+          <div>Astra <span title="GPT-6.3 Astra · 模型访问检查" id="astra" data-state="unknown">未知</span></div>
+          <div>Sol <span title="GPT-6.2 Sol · 模型访问检查" id="sol" data-state="unknown">未知</span></div>
+          <div>Terra <span title="GPT-6.1 Terra · 模型访问检查" id="terra" data-state="unknown">未知</span></div>
+        </div></div>
+      </div>
+      <div class="metrics">
+        <div><span>子代理</span><b id="agents">—</b></div>
+        <div><span>运行中</span><b id="running">—</b></div>
+        <div><span>等待中</span><b id="waiting">—</b></div>
+        <div><span>已完成</span><b id="complete">—</b></div>
+      </div>
+    </section>
+    <div class="workspace-label"><strong>工作区</strong><span>~/workspace/</span><div></div><em class="locked-only">◇ 未认证 · 内容已锁定</em><em class="open-only" id="role">◆ 已认证 · 私有只读</em></div>
+    <div class="windows">
+      <section class="window" tabindex="0" accesskey="4" aria-labelledby="live-title">
+        <div class="titlebar"><span>00</span><h2 id="live-title">最新动态</h2><small>LIVE</small><b aria-hidden="true">┐</b></div>
+        <div class="live-toolbar open-only">
+          <div class="live-tabs" id="liveTabs" role="tablist" aria-label="动态分类">
+            <button type="button" data-mode="全部" aria-pressed="true">全部</button>
+            <button type="button" data-mode="操作" aria-pressed="false">操作</button>
+            <button type="button" data-mode="研究" aria-pressed="false">研究</button>
+            <button type="button" data-mode="任务" aria-pressed="false">任务</button>
+          </div>
+          <input id="liveSearch" class="live-search" type="search" placeholder="过滤动态、任务、研究…" aria-label="过滤最新动态">
+        </div>
+        <div class="gate locked-only"><div class="lockmark" aria-hidden="true">╭─╮<br>▐·▌</div><strong>动态受保护</strong><p>查看智能体最新操作、任务进展和研究结果。</p></div>
+        <div id="live" class="stream live-stream" tabindex="0" aria-label="最新动态列表"><p class="live-empty">正在等待同步最新动态…</p></div>
+      </section>
+      <section class="window" tabindex="0" accesskey="1" aria-labelledby="research-title">
+        <div class="titlebar"><span>01</span><h2 id="research-title">智能体研究</h2><small>RESEARCH</small><b aria-hidden="true">┐</b></div>
+        <label class="search open-only"><span>⌕</span><input type="search" data-target="research" aria-label="搜索智能体研究" placeholder="搜索智能体、研究主题…"></label>
+        <div class="gate locked-only"><div class="lockmark" aria-hidden="true">╭─╮<br>▐·▌</div><strong>研究记录受保护</strong><p>查看每个成员的研究方向、所用模型与近期发现。</p><code>› agents</code></div>
+        <div id="research" class="stream" tabindex="0" aria-label="研究列表"></div>
+      </section>
+      <section class="window" tabindex="0" accesskey="2" aria-labelledby="projects-title">
+        <div class="titlebar"><span>02</span><h2 id="projects-title">项目进度</h2><small>PROJECTS</small><b aria-hidden="true">┐</b></div>
+        <label class="search open-only"><span>⌕</span><input type="search" data-target="projects" aria-label="搜索项目" placeholder="搜索项目、阶段…"></label>
+        <div class="gate locked-only"><div class="lockmark" aria-hidden="true">╭─╮<br>▐·▌</div><strong>项目详情受保护</strong><p>跟踪项目进度、负责人和每轮验收结果。</p><code>› projects</code></div>
+        <div id="projects" class="stream" tabindex="0" aria-label="项目列表"></div>
+      </section>
+      <section class="window" tabindex="0" accesskey="3" aria-labelledby="history-title">
+        <div class="titlebar"><span>03</span><h2 id="history-title">近期对话</h2><small>HISTORY</small><b aria-hidden="true">┐</b></div>
+        <label class="search open-only"><span>⌕</span><input type="search" data-target="history" aria-label="搜索近期对话" placeholder="搜索对话、关键词…"></label>
+        <div class="gate locked-only"><div class="lockmark" aria-hidden="true">╭─╮<br>▐·▌</div><strong>会话历史受保护</strong><p>检索最近 7 天内的 40 组文字交流。</p><code>› chat</code></div>
+        <div id="history" class="stream" tabindex="0" aria-label="对话列表"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="console">
+    <div class="command"><label for="cmd"><b>vesta</b><span>:</span>~<strong>❯</strong></label><input id="cmd" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="输入 help 查看命令" aria-label="只读命令"><span id="mode" class="readonly">READ ONLY</span><button id="run" type="button">执行 ↵</button></div>
+    <div id="feedback" role="status" aria-live="polite">登录后查看工作区。管理员可直接与 Vesta 对话。</div>
+    <div class="hints" aria-label="可用指令"><code>help</code><code>agents</code><code>projects</code><code>chat</code><code>find 关键词</code><code>refresh</code><code>login</code><code>logout</code></div>
+  </footer>
+</div><dialog id="dialog" aria-labelledby="loginTitle"><form id="loginForm">
+<small>VESTA / ACCESS</small><h2 id="loginTitle">解锁工作区</h2>
+<p>管理员可以查看工作区并与 Vesta 对话。临时观测码仅可查看。</p>
+<label for="pin">管理员密钥或 8 位观测码</label>
+<input type="password" id="pin" maxlength="240" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="粘贴密钥或输入观测码" required>
+<label class="remember" for="remember"><input type="checkbox" id="remember" checked>在这台私人设备上保持管理员登录</label>
+<p id="loginHint" role="alert"></p><div><button type="button" id="cancel">取消</button><button id="enter" type="submit">登录 ↵</button></div>
+<p class="footnote">管理员密钥在浏览器内签名。临时访问请在手机入口说「观测码」，两分钟内登录，可查看 15 分钟。</p></form></dialog>
+<dialog id="chatDialog" aria-labelledby="chatTitle">
+<header class="chatBar"><div><small>VESTA / CHAT</small><h2 id="chatTitle">与 Vesta 对话</h2></div><button type="button" id="closeChat" aria-label="关闭对话">关闭 ✕</button></header>
+<div id="messages" role="log" aria-label="网页对话"></div>
+<form id="chatForm">
+  <div class="chatOptions"><label for="target">发给</label><select id="target"><option value="auto">Vesta · 自动分派</option><option value="mind">主智能体</option></select><span id="chatStatus" role="status">Enter 发送</span></div>
+  <div class="compose"><textarea id="message" autocomplete="off" spellcheck="false" rows="2" maxlength="32768" enterkeyhint="send" placeholder="输入消息…" aria-label="对话内容"></textarea><button type="submit" id="send">发送 ↵</button></div>
+  <p>对话与手机共用家庭上下文。网页对话仅管理员可见。历史长期保留，此处显示最近记录。请勿发送密钥。</p>
+</form>
+</dialog>
+<script src="/vesta/show.js"></script><script src="/vesta/live.js"></script><script src="/vesta/orbit.js"></script></body></html>

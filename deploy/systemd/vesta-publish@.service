@@ -1,0 +1,26 @@
+[Unit]
+Description=Vesta scoped application publisher
+[Service]
+ExecStart=/usr/bin/python3 -ISB /usr/local/lib/vesta-publisher.py
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+WorkingDirectory=/
+UMask=0077
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/vesta-cloud /opt/vesta-echo /var/lib/vesta-releases
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+RestrictNamespaces=yes
+CapabilityBoundingSet=CAP_DAC_OVERRIDE
+MemoryMax=80M
+TasksMax=10
+RuntimeMaxSec=320

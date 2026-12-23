@@ -1,0 +1,9 @@
+[Unit]
+Description=Vesta local echo socket
+[Socket]
+ListenStream=/run/vesta-echo.sock
+SocketUser=www-data
+SocketMode=0600
+RemoveOnStop=true
+[Install]
+WantedBy=sockets.target

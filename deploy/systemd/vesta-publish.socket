@@ -1,0 +1,11 @@
+[Unit]
+Description=Vesta application releases
+[Socket]
+ListenStream=/run/vesta-publish.sock
+SocketGroup=vesta-run
+SocketMode=0660
+Accept=yes
+MaxConnections=5
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

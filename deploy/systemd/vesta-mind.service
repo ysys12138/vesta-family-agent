@@ -1,0 +1,24 @@
+[Unit]
+After=vesta-net.service vesta-mind.socket
+Requires=vesta-mind.socket
+Wants=vesta-net.service vesta-study.socket
+[Service]
+WorkingDirectory=/opt/vesta-cloud
+DynamicUser=yes
+SupplementaryGroups=vesta-run
+StateDirectory=vesta-mind
+StateDirectoryMode=0700
+Environment=HTTPS_PROXY=http://127.0.0.1:18763 NO_PROXY=127.0.0.1,localhost TZ=Asia/Shanghai
+LoadCredential=api:/etc/vesta-net/api
+ExecStart=/usr/bin/python3 -B mind.py
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+MemoryMax=360M
+CPUQuota=85%
+Nice=5
+Restart=on-failure
+RestartSec=4
+[Install]
+WantedBy=multi-user.target

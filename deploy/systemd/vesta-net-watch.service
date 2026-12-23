@@ -1,0 +1,17 @@
+[Unit]
+Description=Check Vesta model transport and recover a failed DNS address
+After=network-online.target vesta-net.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -IB /opt/vesta-cloud/net_watch.py
+TimeoutStartSec=145
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/etc/vesta-net
+InaccessiblePaths=-/etc/vesta-net/api -/etc/vesta-net/pc -/etc/vesta-net/worker -/etc/vesta-voice-auth
+MemoryMax=112M
+CPUQuota=50%

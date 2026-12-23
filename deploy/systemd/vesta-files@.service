@@ -1,0 +1,22 @@
+[Service]
+User=vesta-files
+Group=vesta-files
+ExecStart=/usr/bin/python3 -IBS /opt/vesta-cloud/hostfiles.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+UMask=0077
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+ProtectSystem=full
+ProtectHome=yes
+ProtectProc=invisible
+InaccessiblePaths=-/data -/var/www -/var/lib -/opt/vesta-echo -/etc/vesta-net
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+SystemCallFilter=@system-service
+SystemCallFilter=~@network-io @mount @privileged @debug @reboot @swap @module @raw-io @keyring
+MemoryMax=32M
+RuntimeMaxSec=5
+TasksMax=1

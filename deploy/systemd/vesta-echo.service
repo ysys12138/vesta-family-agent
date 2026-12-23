@@ -1,0 +1,17 @@
+[Unit]
+Description=Vesta authenticated voice gateway
+[Service]
+EnvironmentFile=-/etc/vesta.env
+ExecStart=/usr/bin/python3 -EBs /opt/vesta-echo/gateway.py
+LoadCredential=auth:/etc/vesta-voice-auth
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=40M
+CPUQuota=20%
+TasksMax=12

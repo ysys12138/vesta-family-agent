@@ -1,0 +1,6 @@
+[Socket]
+ListenStream=/run/vesta-mind.sock
+SocketGroup=vesta-run
+SocketMode=0660
+[Install]
+WantedBy=sockets.target

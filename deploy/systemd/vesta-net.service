@@ -1,0 +1,14 @@
+[Unit]
+After=network-online.target
+[Service]
+DynamicUser=yes
+LoadCredential=config.json:/etc/vesta-net/config.json
+ExecStart=/usr/local/bin/vesta-xray run -c ${CREDENTIALS_DIRECTORY}/config.json
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+ProtectSystem=strict
+MemoryMax=96M
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

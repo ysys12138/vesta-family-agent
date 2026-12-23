@@ -1,0 +1,20 @@
+[Unit]
+Description=Vesta refresh request
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl --no-block start vesta-net-watch.service
+ExecStart=/usr/bin/echo 已向系统提交网络复检请求，请稍后查看线路。
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+UMask=0077
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+TimeoutStartSec=12s
+MemoryMax=80M
+TasksMax=8

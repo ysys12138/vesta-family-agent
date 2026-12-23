@@ -1,0 +1,53 @@
+#research .crewNav{display:flex;flex-wrap:wrap;gap:7px;padding:10px 0;position:sticky;top:0;background:#091424;z-index:2}
+#research .crewNav button{flex:1 1 90px;min-width:0;overflow-wrap:anywhere;white-space:normal;padding:9px 5px;background:#112039;color:#dcefff;border:1px solid #29405b;border-radius:12px;font:600 15px/1.5 system-ui;cursor:pointer}
+#research .crewNav button:is(:hover,[aria-pressed=true]){border-color:#61e5dd;background:#113441;color:#98ffed}
+#research .crewNav small,#research .crewPanel small{display:block;color:#9bbbd5;font:13px/1.65 system-ui}
+#research .crewNav .working small{color:#76ffcb}
+#research .crewPanel{display:grid;gap:14px;padding:16px;margin:4px 0 16px;background:radial-gradient(ellipse at right top,#173858,transparent 60%),#0d192c;border:1px solid #254560;border-radius:16px;font:15px/1.65 system-ui;color:#e4f2ff;overflow-wrap:anywhere}
+#research .crewPanel strong{font-size:20px;color:#92f4eb}
+#research .crewFacts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+#research .crewFacts>div{background:#07132299;padding:10px;border-radius:10px}
+#research .crewBar{display:grid;grid-template-columns:minmax(70px,25%) 1fr 28px;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+#research .crewBar progress{width:100%;height:10px;accent-color:#53dccb}
+#research .crewText{white-space:pre-wrap;color:#c4d8ea}
+#vesta .board-note{font:14px/1.7 system-ui;color:#a6c8df;margin:12px 4px}
+#vesta :is(#research,#projects) .record{background:linear-gradient(115deg,#112039,#0d1424);padding:14px;margin:10px auto;border:1px solid #98baff24;border-radius:15px}
+#vesta :is(#research,#projects) .head{flex-wrap:wrap;gap:6px}
+#vesta :is(#research,#projects) .head b{white-space:normal;overflow-wrap:anywhere;font:600 16px/1.55 system-ui;color:#eff7ff}
+#vesta :is(#research,#projects) .preview{display:block;white-space:normal;max-height:none;font:14px/1.65 system-ui;color:#9cc4db;margin:6px 0}
+#vesta .board-result,#vesta :is(#research,#projects) .detail p{font:15px/1.8 system-ui;color:#d0deee;white-space:pre-wrap;overflow-wrap:anywhere}
+#vesta :is(#research,#projects) .badge{font-size:13px;color:#85e1d6}
+#vesta :is(#research,#projects) .record[open] .board-result{display:none}
+#vesta .live-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 13px;border-bottom:1px solid var(--line);background:#0b1622}
+#vesta .live-tabs{display:flex;gap:6px;flex-wrap:wrap}
+#vesta .live-tabs button{padding:3px 10px;font-size:12px;line-height:1.5;background:#0f1d2a;border-color:#2d4456;color:#9db2c4}
+#vesta .live-tabs button[aria-pressed=true]{border-color:var(--green);color:var(--green);background:#10282b}
+#vesta .live-search{flex:1 1 120px;min-width:110px;background:#0a141d;border:1px solid #2a4050;border-radius:2px;padding:4px 9px;font-size:12px;color:#c8d6df}
+#vesta .live-search:focus{border-color:var(--green)}
+#vesta .live-stream{padding:0 14px}
+#vesta .live-stream>*{border-bottom:1px solid var(--line)}
+#vesta .live-record{padding:12px 0}
+#vesta .live-record>summary{list-style:none;cursor:pointer;display:block}
+#vesta .live-record>summary::-webkit-details-marker{display:none}
+#vesta .live-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#vesta .live-head b{font-size:13px;font-weight:600;color:#d6e4ee;overflow-wrap:anywhere}
+#vesta .live-kind{font-size:10px;letter-spacing:1px;padding:1px 6px;border:1px solid #33506a;border-radius:2px;color:#8fb6c9;white-space:nowrap}
+#vesta .live-record[data-kind="操作"] .live-kind{color:#8fd8c8;border-color:#2f665d}
+#vesta .live-record[data-kind="任务"] .live-kind{color:var(--amber);border-color:#6a5634}
+#vesta .live-record[data-kind="研究"] .live-kind{color:#9bb5f2;border-color:#40538a}
+#vesta .live-badge{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
+#vesta .live-when{font-size:11px;color:#7790a5;margin-top:2px}
+#vesta .live-preview{font-size:12px;color:#9db1c4;margin-top:5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vesta .live-record[open] .live-preview{display:none}
+#vesta #live .live-record{background:linear-gradient(115deg,#112039,#0d1424);padding:16px;margin:10px auto;border:1px solid #98baff20;border-radius:16px}
+#vesta #live .live-head b{font-size:16px;line-height:1.6;color:#f1f7ff}
+#vesta #live .live-preview,#vesta #live .live-detail p{display:block;font-size:15px;line-height:1.85;color:#d0deee;overflow-wrap:anywhere}
+#vesta #live .live-record[open] .live-preview{display:none}
+#vesta #live .live-when,#vesta #live .live-badge,#vesta #live .live-kind{font-size:13px;color:#a9c3d9;white-space:normal}
+#vesta #live h3{margin:0;padding:12px 0 4px;font-size:15px;color:var(--green);border:0}
+#vesta #live .live-detail summary{cursor:pointer;color:#abc3da;margin-top:12px}
+#vesta #liveTabs button{font-size:14px;padding:6px 11px;border-radius:20px}
+#vesta #liveSearch{font-size:15px;padding:7px 12px;border-radius:20px}
+#vesta .live-detail p{font-size:12px;line-height:1.7;color:#b9ccd9;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+#vesta .live-empty{padding:24px 0;text-align:center;color:var(--muted);font-size:12px;border:0}
+@media(max-width:760px){#vesta .live-toolbar{gap:7px;padding:8px 10px}#vesta .live-badge{margin-left:0}#vesta .live-search{flex-basis:100%}}

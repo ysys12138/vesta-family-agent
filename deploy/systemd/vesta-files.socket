@@ -1,0 +1,11 @@
+[Unit]
+Description=Vesta host document access
+[Socket]
+ListenStream=/run/vesta-files.sock
+SocketGroup=vesta-files
+SocketMode=0660
+Accept=yes
+MaxConnections=4
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

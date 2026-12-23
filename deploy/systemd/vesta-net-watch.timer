@@ -1,0 +1,9 @@
+[Unit]
+Description=Check Vesta model transport every minute
+[Timer]
+OnBootSec=30
+OnUnitInactiveSec=60
+AccuracySec=5
+Unit=vesta-net-watch.service
+[Install]
+WantedBy=timers.target

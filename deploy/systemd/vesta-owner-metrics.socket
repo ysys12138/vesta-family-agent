@@ -1,0 +1,10 @@
+[Unit]
+Description=Vesta administrator metrics
+[Socket]
+ListenStream=/run/vesta-owner-metrics.sock
+SocketGroup=vesta-observe
+SocketMode=0660
+Accept=yes
+MaxConnections=3
+[Install]
+WantedBy=sockets.target

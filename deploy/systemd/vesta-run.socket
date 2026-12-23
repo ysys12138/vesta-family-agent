@@ -1,0 +1,8 @@
+[Socket]
+ListenStream=/run/vesta-run.sock
+SocketGroup=vesta-run
+SocketMode=0660
+Accept=yes
+MaxConnections=1
+[Install]
+WantedBy=sockets.target
