@@ -1,9 +1,11 @@
 [Unit]
-Description=Check Vesta model transport every minute
+Description=Refresh Vesta model connectivity
+
 [Timer]
-OnBootSec=30
-OnUnitInactiveSec=60
-AccuracySec=5
+OnBootSec=10s
+OnUnitInactiveSec=15s
+AccuracySec=2s
 Unit=vesta-net-watch.service
+
 [Install]
 WantedBy=timers.target

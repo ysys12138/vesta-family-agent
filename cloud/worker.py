@@ -102,7 +102,7 @@ def api(body=None, timeout=26, *, check_model=model):
     )
     try:
         with u.build_opener(
-            *([u.ProxyHandler({})] if backup else []), ModelTransport()
+            u.ProxyHandler({}), cache.NoRedirect(), ModelTransport()
         ).open(req, timeout=timeout if body else 8) as f:
             r = json.load(f)
     except err.HTTPError as ex:
@@ -124,9 +124,9 @@ def api(body=None, timeout=26, *, check_model=model):
     except err.URLError as exc:
         if isinstance(exc.reason, ConnectFailed):
             return CONNECT_FAILED
-        return "连接 OpenAI 超时或网络异常。"
+        return "模型服务连接超时或网络异常。"
     except Exception:
-        return "连接 OpenAI 超时或网络异常。"
+        return "模型服务连接超时或网络异常。"
     if not body:
         return "" if r.get("id") == check_model else "未确认模型权限。"
     if r.get("status") != "completed":
@@ -265,7 +265,7 @@ def main():
                 msg = "手机、网关和本地推理端已连通。"
             elif s.strip("。？！?! ") == "查看引擎":
                 msg = (
-                    "代理故障，使用百炼北京直连 DeepSeek V4.1 Flash 1214 最高思考档。"
+                    "主线路网络异常，使用百炼北京直连 DeepSeek V4.1 Flash 1214 最高思考档。"
                     if codex_bridge.offline()
                     else "维斯塔云端使用 Codex app-server，已接入云端沙箱和八项工具。"
                 )

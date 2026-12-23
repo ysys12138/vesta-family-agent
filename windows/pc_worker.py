@@ -92,7 +92,7 @@ def main():
                 data=json.dumps(payload, ensure_ascii=False).encode(),
                 headers={"Content-Type": "application/json"},
             )
-            with u.urlopen(req, timeout=20) as f:
+            with u.build_opener(u.ProxyHandler({})).open(req, timeout=20) as f:
                 job = json.load(f)
             data = {}
             first = False

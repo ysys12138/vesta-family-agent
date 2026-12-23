@@ -1,12 +1,12 @@
 [Unit]
 Description=Vesta private cloud Codex worker
-After=vesta-net.service network-online.target
-Wants=vesta-net.service
+After=network-online.target
+Wants=network-online.target
 [Service]
 User=vesta-codex
 Group=vesta-codex
 WorkingDirectory=/var/lib/vesta-codex
-Environment=HOME=/var/lib/vesta-codex CODEX_HOME=/var/lib/vesta-codex/.codex HTTPS_PROXY=http://127.0.0.1:18763
+Environment=HOME=/var/lib/vesta-codex CODEX_HOME=/var/lib/vesta-codex/.codex
 ExecStart=/usr/bin/python3 -IB /usr/local/lib/vesta-account/account_worker.py
 UMask=0077
 NoNewPrivileges=yes

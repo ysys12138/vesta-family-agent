@@ -1,13 +1,13 @@
 [Unit]
-After=vesta-net.service network-online.target
-Wants=vesta-net.service
+After=network-online.target
+Wants=network-online.target
 [Service]
 EnvironmentFile=-/etc/vesta.env
 WorkingDirectory=/opt/vesta-cloud
 DynamicUser=yes
 StateDirectory=vesta-cloud
 StateDirectoryMode=0700
-Environment=HTTPS_PROXY=http://127.0.0.1:18763 NO_PROXY=127.0.0.1,localhost TZ=Asia/Shanghai
+Environment=TZ=Asia/Shanghai
 LoadCredential=api:/etc/vesta-net/api
 LoadCredential=worker:/etc/vesta-net/worker
 ExecStart=/usr/bin/python3 -B worker.py

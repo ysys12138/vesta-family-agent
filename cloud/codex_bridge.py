@@ -14,46 +14,24 @@ from pathlib import Path
 
 import skills_vesta as sv
 import engines
+import net_watch
 
 BACKUP = "deepseek-v4.1-flash-1214"
 BASE_CN = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 
 
 def offline():
-    if (
-        not os.getenv("CREDENTIALS_DIRECTORY")
-        or not (Path(os.environ["CREDENTIALS_DIRECTORY"]) / "aliyun").is_file()
-    ):
+    """Select the fallback only if a nonempty secondary credential is present."""
+    directory = os.getenv("CREDENTIALS_DIRECTORY")
+    if not directory:
         return False
-    p = Path("/var/lib/vesta-route/provider")
     try:
-        if time.time() - p.stat().st_mtime < 85:
-            return p.read_text().strip() == "aliyun"
+        path = Path(directory) / "aliyun"
+        if not path.is_file() or not path.read_bytes().strip():
+            return False
     except OSError:
-        pass
-    try:
-        check = subprocess.run(
-            [
-                "curl",
-                "-qs",
-                "--noproxy",
-                "",
-                "-x",
-                os.environ["HTTPS_PROXY"],
-                "--max-time",
-                "4",
-                "-o",
-                "/dev/null",
-                "-w",
-                "%{http_code}",
-                "https://api.openai.com/v1/models",
-            ],
-            capture_output=True,
-            timeout=5,
-        )
-        return check.returncode != 0 or check.stdout not in (b"200", b"401", b"429")
-    except (OSError, subprocess.TimeoutExpired):
-        return True
+        return False
+    return net_watch.current() == "aliyun"
 
 
 def normalize(text, schema):
@@ -199,6 +177,12 @@ def _server(key, deadline, native, stack, cache):
         workspace.mkdir()
         quota_error = threading.Event()
         backup = offline()
+        if not backup and key is None:
+            key = (
+                (Path(os.environ["CREDENTIALS_DIRECTORY"]) / "api")
+                .read_text(encoding="utf-8-sig")
+                .strip()
+            )
         window = 1_000_000 if backup else 1_050_000
         config = (
             f"model_context_window = {window}\nmodel_auto_compact_token_limit = {int(window * 0.90)}\n"
@@ -254,13 +238,9 @@ max_depth = 1
         }
         env.update(
             HOME=str(home),
-            NO_PROXY="localhost,127.0.0.1",
-            HTTPS_PROXY=os.environ["HTTPS_PROXY"],
             CODEX_HOME=str(home),
             VESTA_OPENAI_KEY=key,
         )
-        if backup:
-            env.pop("HTTPS_PROXY", None)
         p = subprocess.Popen(
             [exe, "app-server", "--listen", "stdio://"],
             env=env,

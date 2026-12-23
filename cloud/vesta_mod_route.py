@@ -238,12 +238,7 @@ def run(
             if account:
                 t = Remote(stack, deadline, model, rules, tools, native, node=account)
             else:
-                api_key = key
-                if api_key is None:
-                    import worker
-
-                    api_key = worker.keyfile.read_text(encoding="utf-8-sig").strip()
-                conn = stack.enter_context(b.server(api_key, deadline, native))
+                conn = stack.enter_context(b.server(key, deadline, native))
                 t = b.CodexThread(
                     conn, model, rules, tools, native=native, on_event=trace
                 )
@@ -252,7 +247,7 @@ def run(
                 "vesta-route",
                 route,
                 t.model,
-                effort,
+                "max" if t.backup else effort,
                 flush=True,
                 file=__import__("sys").stderr,
             )

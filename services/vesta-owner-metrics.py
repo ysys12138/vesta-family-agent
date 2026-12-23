@@ -3,7 +3,7 @@
 import datetime, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
-UNITS = ("vesta-account", "vesta-mind", "vesta-cloud", "vesta-net", "vesta-echo")
+UNITS = ("vesta-account", "vesta-mind", "vesta-cloud", "vesta-echo")
 
 
 def tally(lines):

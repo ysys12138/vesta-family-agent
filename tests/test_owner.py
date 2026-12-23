@@ -41,7 +41,7 @@ class Owner(unittest.TestCase):
             self.assertEqual(a.direct("优化用量",src,None),('','report'))
             fn.assert_called_with("metrics")
             self.assertEqual(a.direct("你好",src,None),('',''))
-            self.assertEqual(a.direct("重新检测代理",src,None),('【管理操作】report',''))
+            self.assertEqual(a.direct("重新检测网络",src,None),('【管理操作】report',''))
             fn.assert_called_with("refresh")
  def test_usage(self):
     data,r,f=m.tally(["api-cache input/hit/write 10 - -","account-usage input/hit/write 80 54 0 11","vesta-route cloud-account model low","vesta-fallback cloud busy","secret: fake"])

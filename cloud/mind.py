@@ -362,7 +362,7 @@ def check_model():
                 zip(["astra", "sol", "terra"], pool.map(status, engines.MODELS))
             )
         if down:
-            signals["deepseek"] = "selected"
+            signals["deepseek"] = "offline"
             try:
                 request = w.u.Request(
                     w.codex_bridge.BASE_CN + "/models",
@@ -371,7 +371,7 @@ def check_model():
                         + (w.cred / "aliyun").read_text().strip()
                     },
                 )
-                with w.u.build_opener(w.u.ProxyHandler({})).open(
+                with w.u.build_opener(w.u.ProxyHandler({}), w.cache.NoRedirect()).open(
                     request, timeout=5
                 ) as result:
                     if any(

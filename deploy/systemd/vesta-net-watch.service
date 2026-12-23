@@ -1,17 +1,21 @@
 [Unit]
-Description=Check Vesta model transport and recover a failed DNS address
-After=network-online.target vesta-net.service
+Description=Check direct HTTPS connectivity to the primary model API
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/python3 -IB /opt/vesta-cloud/net_watch.py
-TimeoutStartSec=145
+DynamicUser=yes
+RuntimeDirectory=vesta-route
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+TimeoutStartSec=12
 UMask=0077
 NoNewPrivileges=yes
 PrivateTmp=yes
+PrivateDevices=yes
 ProtectHome=yes
 ProtectSystem=strict
-ReadWritePaths=/etc/vesta-net
-InaccessiblePaths=-/etc/vesta-net/api -/etc/vesta-net/pc -/etc/vesta-net/worker -/etc/vesta-voice-auth
-MemoryMax=112M
-CPUQuota=50%
+CapabilityBoundingSet=
+MemoryMax=64M

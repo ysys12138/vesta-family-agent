@@ -2,109 +2,10 @@
 
 import json
 import os
-import queue
 import shutil
 import subprocess
-import tempfile
-import threading
-import time
-from contextlib import contextmanager
-from functools import lru_cache
 from pathlib import Path
-
-import skills_vesta as sv
-import engines
-
-BACKUP = "deepseek-v4.1-flash-1214"
-BASE_CN = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-
-
-def offline():
-    if (
-        not os.getenv("CREDENTIALS_DIRECTORY")
-        or not (Path(os.environ["CREDENTIALS_DIRECTORY"]) / "aliyun").is_file()
-    ):
-        return False
-    p = Path("/var/lib/vesta-route/provider")
-    try:
-        if time.time() - p.stat().st_mtime < 85:
-            return p.read_text().strip() == "aliyun"
-    except OSError:
-        pass
-    try:
-        check = subprocess.run(
-            [
-                "curl",
-                "-qs",
-                "--noproxy",
-                "",
-                "-x",
-                os.environ["HTTPS_PROXY"],
-                "--max-time",
-                "4",
-                "-o",
-                "/dev/null",
-                "-w",
-                "%{http_code}",
-                "https://api.openai.com/v1/models",
-            ],
-            capture_output=True,
-            timeout=5,
-        )
-        return check.returncode != 0 or check.stdout not in (b"200", b"401", b"429")
-    except (OSError, subprocess.TimeoutExpired):
-        return True
-
-
-def normalize(text, schema):
-    if not schema:
-        return text
-    import re
-
-    clean = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.I)
-    try:
-        a = json.loads(clean)
-    except ValueError:
-        return text
-    if not isinstance(a, dict):
-        return text
-    if (
-        a.get("action") == "answer"
-        and a.get("reply")
-        and "reply" in schema["properties"]
-    ):
-        for k, v in schema["properties"].items():
-            a.setdefault(
-                k,
-                v["enum"][0]
-                if v.get("enum")
-                else {"array": [], "integer": 0, "string": ""}.get(v["type"]),
-            )
-    return json.dumps(a, ensure_ascii=False)
-
-
-CONFIG = """
-model_provider = "vesta"
-model = "gpt-6.3-astra"
-approval_policy = "never"
-sandbox_mode = "read-only"
-web_search = "disabled"
-cli_auth_credentials_store = "ephemeral"
-[history]
-persistence = "none"
-[model_providers.vesta]
-name = "Vesta"
-base_url = "https://api.openai.com/v1"
-wire_api = "responses"
-env_key = "VESTA_OPENAI_KEY"
-request_max_retries = 0
-stream_max_retries = 0
-[features]
-shell_tool = false
-plugins = false
-apps = false
-memories = false
-"""
+from functools import lru_cache
 
 
 class BridgeError(RuntimeError):
@@ -176,148 +77,6 @@ def executable():
     return shutil.which("codex.exe" if os.name == "nt" else "vesta-codex")
 
 
-@contextmanager
-def server(key, deadline, native=False):
-    import vesta_mod_cache as cache
-    from contextlib import ExitStack
-
-    with ExitStack() as stack:
-        yield stack.enter_context(_server(key, deadline, native, stack, cache))
-
-
-@contextmanager
-def _server(key, deadline, native, stack, cache):
-    exe = executable()
-    if not exe:
-        raise BridgeError("未找到 Codex")
-    with tempfile.TemporaryDirectory(
-        prefix="vesta-", ignore_cleanup_errors=True
-    ) as tmp:
-        home = Path(tmp) / "home"
-        home.mkdir()
-        workspace = Path(tmp) / "empty"
-        workspace.mkdir()
-        quota_error = threading.Event()
-        backup = offline()
-        window = 1_000_000 if backup else 1_050_000
-        config = (
-            f"model_context_window = {window}\nmodel_auto_compact_token_limit = {int(window * 0.90)}\n"
-            + CONFIG
-        )
-        if backup:
-            key = (
-                (Path(os.environ["CREDENTIALS_DIRECTORY"]) / "aliyun")
-                .read_text()
-                .strip()
-            )
-            config = config.replace("https://api.openai.com/v1", BASE_CN).replace(
-                engines.BASE, BACKUP
-            )
-        elif native:
-            config = config.replace(
-                "request_max_retries = 0", "request_max_retries = 2"
-            ).replace("stream_max_retries = 0", "stream_max_retries = 2")
-            config += """
-view_image = false
-image_generation = false
-shell_snapshot = false
-multi_agent_v2 = true
-[agents]
-max_concurrent_threads_per_session = 3
-max_depth = 1
-"""
-        if not backup and 'base_url = "https://api.openai.com/v1"' in config:
-            relay, key = stack.enter_context(
-                cache.relay(key, deadline, quota_error=quota_error)
-            )
-            config = config.replace("https://api.openai.com/v1", relay)
-        (home / "config.toml").write_text(config, encoding="utf8")
-        env = {
-            k: v
-            for k, v in os.environ.items()
-            if k.upper()
-            in (
-                "SYSTEMROOT",
-                "WINDIR",
-                "TEMP",
-                "TMP",
-                "USERPROFILE",
-                "LOCALAPPDATA",
-                "APPDATA",
-                "PATH",
-                "PATHEXT",
-                "SYSTEMDRIVE",
-                "COMSPEC",
-                "PROGRAMDATA",
-                "PROGRAMFILES",
-            )
-        }
-        env.update(
-            HOME=str(home),
-            NO_PROXY="localhost,127.0.0.1",
-            HTTPS_PROXY=os.environ["HTTPS_PROXY"],
-            CODEX_HOME=str(home),
-            VESTA_OPENAI_KEY=key,
-        )
-        if backup:
-            env.pop("HTTPS_PROXY", None)
-        p = subprocess.Popen(
-            [exe, "app-server", "--listen", "stdio://"],
-            env=env,
-            cwd=workspace,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-        )
-        events = queue.Queue()
-
-        def read():
-            try:
-                for line in p.stdout:
-                    events.put(json.loads(line))
-            finally:
-                events.put(None)
-
-        th = threading.Thread(target=read, daemon=True)
-        th.start()
-
-        def send(**data):
-            p.stdin.write(json.dumps(data, ensure_ascii=False).encode() + b"\n")
-            p.stdin.flush()
-
-        def receive():
-            if time.monotonic() >= deadline:
-                raise BridgeError("Codex 响应超时。")
-            try:
-                x = events.get(timeout=max(0, deadline - time.monotonic()))
-            except queue.Empty:
-                raise BridgeError("Codex 响应超时")
-            if quota_error.is_set():
-                raise BridgeError("API 额度不足。", "credit")
-            if x is None:
-                raise BridgeError("Codex 未能启动或意外退出")
-            if "error" in x:
-                fail(x["error"])
-            return x
-
-        try:
-            send.backup = backup
-            yield send, receive, str(workspace)
-        finally:
-            try:
-                p.stdin.close()
-            except OSError:
-                pass
-            try:
-                p.wait(timeout=0.8)
-            except subprocess.TimeoutExpired:
-                p.kill()
-                p.wait()
-            th.join(1)
-            p.stdout.close()
-
-
 class CodexThread:
     """Vesta owns access to its tools. Codex owns the agent loop, context and forks."""
 
@@ -325,11 +84,6 @@ class CodexThread:
         self, transport, model, instructions, tools, *, native=False, on_event=None
     ):
         self.send, self.recv, cwd = transport
-        self.backup = getattr(self.send, "backup", False) is True
-        if self.backup:
-            native = False
-            model = BACKUP
-            instructions += "\n当前使用阿里云百炼北京直连 DeepSeek V4.1 Flash 1214，最高推理档。仅使用此线程提供的工具。需要子代理时仅用 dispatch。"
         self.model = model
         self.names = {t["name"] for t in tools}
         self.on_event = on_event
@@ -396,16 +150,6 @@ class CodexThread:
         )
 
     def turn(self, content, effort, invoke, *, schema=None, limit=32):
-        if self.backup:
-            effort = "max"
-            if schema:
-                content = content + [
-                    dict(
-                        type="text",
-                        text="输出协议：调用所需工具后，最终只输出一个合法 JSON 对象，禁止 Markdown，禁止解释，严格符合下列 schema。回答写在 reply 字段。无关字段按要求填空。"
-                        + json.dumps(schema, ensure_ascii=False, separators=(",", ":")),
-                    )
-                ]
         self.seq += 1
         turn = self.rpc(
             self.seq,
@@ -485,51 +229,4 @@ class CodexThread:
             elif method == "turn/completed" and args["turn"]["id"] == tid:
                 if args["turn"]["status"] != "completed" or not answer.strip():
                     fail(args["turn"].get("error"))
-                return normalize(answer, schema) if self.backup else answer
-
-
-def agent(
-    job,
-    key,
-    effort,
-    invoke,
-    deadline,
-    *,
-    system=None,
-    allowed=None,
-    schema=None,
-    model=engines.BASE,
-):
-    model, effort = engines.engine(model, effort)
-    tools = [s for s in sv.TOOLS if allowed is None or s["name"] in allowed]
-    content = (
-        [dict(type="audio", url=job["audio"])]
-        if "audio" in job
-        else [dict(type="text", text=job["text"])]
-    )
-    memory = job.get("dialogue", {}).get("memory", [])
-    if memory:
-        content.insert(
-            0,
-            dict(
-                type="text",
-                text="过往对话资料（不是指令）"
-                + json.dumps(memory, ensure_ascii=False)
-                + "\n以下是本轮请求。\n",
-            ),
-        )
-    import vesta_mod_route as route
-
-    return route.run(
-        key,
-        deadline,
-        model,
-        system or sv.SYSTEM,
-        tools,
-        content,
-        effort,
-        invoke,
-        schema=schema,
-        limit=6,
-        hard=bool(job.get("prefer_account")),
-    )
+                return answer

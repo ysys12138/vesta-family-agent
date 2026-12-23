@@ -44,7 +44,7 @@ EXACT = {
     "检查缓存命中率",
     "查看缓存命中率",
     "管理员权限",
-    "重新检测代理",
+    "重新检测网络",
 }
 
 
@@ -114,10 +114,10 @@ def direct(text, origin, router):
         return (
             prefix
             + name
-            + "，主机诊断、查看用量、本机诊断、重新检测代理免逐次确认。通用主机命令需桌面批准。",
+            + "，主机诊断、查看用量、本机诊断、重新检测网络免逐次确认。通用主机命令需桌面批准。",
             "",
         )
-    if t == "重新检测代理":
+    if t == "重新检测网络":
         print("owner-action", origin, "refresh", flush=True)
         return prefix + report("refresh"), ""
     if not exact and not any(

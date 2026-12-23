@@ -132,7 +132,7 @@ def relay(
                     ).encode(),
                     headers=headers,
                 )
-                opener = http.build_opener(NoRedirect())
+                opener = http.build_opener(http.ProxyHandler({}), NoRedirect())
                 try:
                     resp = opener.open(
                         req, timeout=max(0.5, deadline - time.monotonic())

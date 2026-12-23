@@ -48,12 +48,8 @@ def local(deadline, search=False):
             "APPDATA",
             "LOCALAPPDATA",
             "USERPROFILE",
-            "HTTPS_PROXY",
-            "HTTP_PROXY",
-            "NO_PROXY",
             "TEMP",
             "TMP",
-            "ALL_PROXY",
         )
     }
     home = Path.home() / ".codex"

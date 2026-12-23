@@ -2,4 +2,4 @@
 set -eu
 cd /var/lib/vesta-codex
 umask 077
-exec runuser -u vesta-codex -- env -i HOME=/var/lib/vesta-codex CODEX_HOME=/var/lib/vesta-codex/.codex PATH=/usr/local/bin:/usr/bin:/bin HTTPS_PROXY=http://127.0.0.1:18763 TERM=xterm /usr/local/bin/vesta-codex login --device-auth
+exec runuser -u vesta-codex -- env -i HOME=/var/lib/vesta-codex CODEX_HOME=/var/lib/vesta-codex/.codex PATH=/usr/local/bin:/usr/bin:/bin TERM=xterm /usr/local/bin/vesta-codex login --device-auth

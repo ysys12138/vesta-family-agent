@@ -31,7 +31,7 @@ def main():
         }:
             compile(f.read_bytes(), str(f), "exec")
     with tempfile.TemporaryDirectory() as work:
-        os.environ.update(CREDENTIALS_DIRECTORY=work, HTTPS_PROXY="http://127.0.0.1:1")
+        os.environ["CREDENTIALS_DIRECTORY"] = work
         os.chdir(work)
         helper("publisher", "vesta-publisher.py")
         helper("owner_metrics", "vesta-owner-metrics.py")
