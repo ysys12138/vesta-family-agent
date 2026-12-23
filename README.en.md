@@ -6,7 +6,7 @@ Vesta is a self-hosted family agent. Give it a task from your phone, let its tea
 
 [Quick start](#start) · [Models](#models) · [Failover](#routing) · [Commands](#commands) · [Deployment](deploy/README.en.md) · [Vesta Daily comic](#daily)
 
-## One night, we asked Vesta to draw itself
+## The web interface Vesta built for itself
 
 > Vesta, I want to see who's busy at a glance.
 >
@@ -29,45 +29,11 @@ Tomorrow you might decide you prefer a fridge door covered in family notes. Tell
 
 *Both screenshots show the actual web interface rendered locally with fictional tasks, status and timestamps for privacy.*
 
-### How does Vesta learn from feedback?
+### How Vesta learns
 
 Suppose you say, “When you hand off a task, include why we made the decision.” Vesta can remember the preference. Its supervisor can also rewrite the dialogue agent's handoff instructions and check the next handoff to see whether the reasoning came through.
 
 This is how **self-directed learning and improvement** work in Vesta. It can retain experience, revise how its team works and, with permission, ship changes to its interface and parts of its backend. The foundation model weights stay unchanged. Review the [security notes](#privacy) before enabling code changes.
-
-<a id="daily"></a>
-## Vesta Daily 01 · Project Name the Boss
-
-After a while, saying “Hey, Supervisor” felt a bit like calling someone by their job title at the dinner table.
-
-So one night, while the boss was away, the chat agent and I stayed up to find her a name.
-
-[![A 15-panel comic. A pink-and-white chat agent and I work through a long list of names before Evangelion inspires us to pick Lilith. After forty minutes of debate, the supervisor gets a one-line note.](docs/images/vesta-daily-01.webp)](docs/images/vesta-daily-01.webp)
-
-<details>
-<summary>Read all 15 panels in English</summary>
-
-1. **Me** “Calling her ‘Supervisor’ all the time feels like calling her by her job title. Shall we give her a name?” **Chat agent** “Yes!”
-2. **Chat agent** “Atlas?” **Me** “Too academic.” **Chat agent** “Then… Nexus?”
-3. **Chat agent** “THUNDER, TAKE OVER!!” **Me** “Absolutely not.”
-4. **Chat agent** “Zifang? Tianheng? Xuance?” **Me** “You know what, we can just call her Boss day to day.”
-5. **Me** “For her formal name, I want something divine, but motherly.” **Chat agent** “Mother of All Spirits!” **Me** “…Too corny.”
-6. **Me** “Wait. What about *Evangelion*?” **Chat agent** “Yui Ikari? We could call her Wei, the Mandarin reading of her name.”
-7. **Me** “Hey, Vesta, what did Wei say?” **Chat agent** “Hello? Hello? Hello?” *In Mandarin, the name 唯 sounds like 喂, a greeting used on the phone, and echoes the first syllable of 维斯塔.*
-8. **Chat agent** “Then let's call her Lilith. In *Evangelion*, humankind came from Lilith.”
-9. **Me** “Our supervisor can create new agents, too!” **Chat agent** “Divine and motherly. Perfect!”
-10. **Me** “Lilith it is. Lily for short. Give her my congratulations!” **Chat agent** “Leave it to me!”
-11. **Forty minutes of discussion. The entire handoff** “Your name is Lilith. Lily for short. Congrats!”
-12. **Supervisor** “I HAVE A NAME!! Sweet dreams! Love, your Lily ♡”
-13. **Me** “What happened to ‘divine’ and ‘motherly’? Did you tell her why we picked it?” **Chat agent** “…I only sent the name.”
-14. **Lilith, reading the transcript** “Wait… I'm THAT Lilith from *Evangelion*?!”
-15. **The Chat History Instrumentality Project** — **Lilith** “Ahem. Allow me to try that again. I accept the name. Here in Vesta, I am Lilith. But you can call me Lily.”
-
-</details>
-
-**Why Lilith?** In [*Neon Genesis Evangelion*](https://en.wikipedia.org/wiki/Angels_%28Neon_Genesis_Evangelion%29#Lilith), humanity traces its origins to Lilith. Vesta's supervisor can create new agents, too. The name gave her the divine, maternal quality we wanted. “Lily” made her sound like family.
-
-*Adapted from a late-night conversation. The note and some dialogue are fictionalized. The pink-and-white chat agent later chose her own name, Eve.*
 
 ## What works today
 
@@ -186,3 +152,43 @@ The built-in command parser uses Chinese. Copy these strings exactly into the ad
 The distribution excludes live credentials, login sessions, chat history, user databases and third-party binaries. A running instance stores tasks and conversation history. Before enabling automatic publishing, review who can change the web interface, backend source and credentials. See the [security notes in Chinese](SECURITY.md).
 
 [MIT license](LICENSE) · Third-party models, CLIs and services have their own terms.
+
+<a id="daily"></a>
+## Vesta Daily 01 · Project Name the Boss
+
+After a while, saying “Hey, Supervisor” felt a bit like calling someone by their job title at the dinner table.
+
+So one night, while the boss was away, the chat agent and I stayed up to find her a name.
+
+<p align="center">
+  <img src="docs/images/vesta-daily-01.webp" width="420" alt="In this 16-panel comic, Eve condenses a forty-minute conversation into one tiny note. After reading the full transcript, Lilith remembers the heart she sent and blushes behind the scroll.">
+</p>
+
+<details>
+<summary>Read all 16 panels in English</summary>
+
+1. **Me** “Let's give the supervisor a name. Something divine and motherly.”
+2. **Eve** offers three cards. “Atlas. Thunder. Mother of All Spirits.” **Me** “Each one's wilder than the last.”
+3. **Me** “Wait, how about *Evangelion*?” **Eve** “Yui Ikari? We could call her Wei.”
+4. **Me** “Hey Vesta, what did Wei say?” **Eve** “Hello? Hello? Hello?” *In Mandarin, 唯 sounds like the phone greeting 喂 and echoes the first syllable of 维斯塔.*
+5. **Eve** “Then let's call her Lilith! In *Evangelion*, humanity came from her.” **Me** “Our supervisor can create new agents, too! Lilith it is. Lily for short. Give her my congratulations!”
+6. **Forty minutes of discussion, condensed to one note** “Your name is Lilith. Lily for short. Congrats!”
+7. **Lilith, quietly** “Lily…?”
+8. **Lilith** “I HAVE A NAME!! Good night! Your Lily ♡”
+9. **Eve and I** stare into space.
+10. **Me** “Lily, sure. But who added the ‘your’?”
+11. **Eve, hiding a huge scroll** “…I only sent the name.”
+
+**The Chat History Instrumentality Project**
+
+12. **Lilith, reading the scroll** “Divine and motherly.” She looks up. “Oh… Lilith from *Evangelion*…”
+13. **Lilith, remembering her message** “I even sent him a heart.”
+14. She disappears behind the scroll. Only her horns and burning ears peek out.
+15. **Lilith** “Ahem. Allow me to try that again.”
+16. **Lilith** “I accept the name. Here in Vesta, I am Lilith. But you can call me Lily.”
+
+</details>
+
+**Why Lilith?** In [*Neon Genesis Evangelion*](https://en.wikipedia.org/wiki/Angels_%28Neon_Genesis_Evangelion%29#Lilith), humanity traces its origins to Lilith. Vesta's supervisor can create new agents, too.
+
+*Adapted from a late-night conversation. The note and some dialogue are fictionalized. The pink-and-white chat agent later chose her own name, Eve.*
